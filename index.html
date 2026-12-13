@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腦神經分支與支配</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+/* VOICE everyday study reference: calm, dense, exact
+   IDEA an anatomy atlas plate — nerves inked in yellow, traps marked in carmine
+   PICTURE a 12-nerve × fibre-component matrix grouped by brainstem level
+   COLOUR white ground, ink #14181f, nerve yellow #f2b705, prussian #0b4f8a, carmine #c1121f
+   TYPE Noto Serif TC 900 for titles + Noto Sans TC
+   LAYOUT title and search across the top, matrix full width, then sections in one column with tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#14181f,#e8eaee);--mut:light-dark(#5a6270,#9aa3b2);--rule:light-dark(#dde1e7,#2a303a);--pan:light-dark(#f4f6f9,#171b22);--nv:#f2b705;--nvs:light-dark(#fff4cc,#3a2f08);--pb:light-dark(#0b4f8a,#7fb4e8);--cm:light-dark(#c1121f,#ff7a83)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:6px solid var(--nv)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+.lead{margin:12px 0 0;color:var(--mut);max-width:62ch}
+.srch{display:flex;flex-direction:column;gap:6px}
+.srch label{font-size:14px;color:var(--mut)}
+.srch input{font:16px inherit;font-family:inherit;width:min(320px,100%);padding:10px 14px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.srch input:focus{outline:3px solid var(--nv);outline-offset:1px;border-color:var(--ink)}
+#hits{font-size:14px;color:var(--mut);min-height:1.4em}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr}.srch input{width:100%}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>腦神經：分支與支配</h1>
+      <p class="lead">十二對腦神經的分支、出口與支配，依專案 NV01–NV06 與補充篇整理。講義與教科書不同處照教科書，並標出講義寫法。</p>
+    </div>
+    <div class="srch">
+      <label for="q">搜尋結構或神經（例：腭帆張肌、鼓索、腮腺）</label>
+      <input id="q" type="search" placeholder="輸入關鍵字" autocomplete="off">
+      <div id="hits" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.plate{background:var(--pan)}
+.plate h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.plate p{margin:0 0 18px;color:var(--mut)}
+.mx{display:grid;grid-template-columns:7.2em repeat(12,minmax(44px,1fr));min-width:680px;border-top:1px solid var(--rule)}
+.mx>div{padding:8px 4px;border-bottom:1px solid var(--rule);text-align:center;font-size:14px;display:flex;align-items:center;justify-content:center}
+.mx .rl{justify-content:flex-start;font-weight:600;padding-left:0}
+.mx .cn{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px}
+.mx .cn a{color:inherit;text-decoration:none}
+.mx .cn a:hover{color:var(--pb)}
+.mx .lv{font-size:13px;color:#fff;font-weight:600;border-bottom:none}
+.l1{background:#6b7a8f}.l2{background:#0b4f8a}.l3{background:#3d7d6a}.l4{background:#8a4b6b}
+.d{width:18px;height:18px;border-radius:50%;background:var(--nv);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.d.p{background:var(--pb)}.d.s{background:transparent;border:3px solid var(--nv)}.d.t{background:var(--cm)}
+.d.h{opacity:.55}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key .d{width:14px;height:14px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 28px;margin-top:22px}
+.sum p{margin:0;color:var(--ink);font-size:15px;border-left:3px solid var(--nv);padding-left:12px}
+</style>
+<section class="band plate" id="overview">
+  <div class="wrap">
+    <h2>十二對神經的纖維成分一覽</h2>
+    <p>依出腦位置分四段；每一格代表該神經帶有的纖維成分。</p>
+    <div class="scroll">
+      <div class="mx" role="table" aria-label="腦神經纖維成分">
+        <div class="rl"></div>
+        <div class="cn"><a href="#n12">I</a></div><div class="cn"><a href="#n12">II</a></div><div class="cn"><a href="#n346">III</a></div><div class="cn"><a href="#n346">IV</a></div><div class="cn"><a href="#n5">V</a></div><div class="cn"><a href="#n346">VI</a></div><div class="cn"><a href="#n7">VII</a></div><div class="cn"><a href="#n8">VIII</a></div><div class="cn"><a href="#n9">IX</a></div><div class="cn"><a href="#n10">X</a></div><div class="cn"><a href="#n1112">XI</a></div><div class="cn"><a href="#n1112">XII</a></div>
+        <div class="rl">出腦</div>
+        <div class="lv l1" style="grid-column:span 2">前腦</div><div class="lv l2" style="grid-column:span 2">中腦</div><div class="lv l3" style="grid-column:span 4">橋腦・橋延髓交界</div><div class="lv l4" style="grid-column:span 4">延髓（XI 頸髓）</div>
+        <div class="rl">運動</div>
+        <div></div><div></div><div><i class="d"></i></div><div><i class="d"></i></div><div><i class="d"></i></div><div><i class="d"></i></div><div><i class="d"></i></div><div></div><div><i class="d"></i></div><div><i class="d"></i></div><div><i class="d"></i></div><div><i class="d"></i></div>
+        <div class="rl">副交感</div>
+        <div></div><div></div><div><i class="d p"></i></div><div></div><div></div><div></div><div><i class="d p"></i></div><div></div><div><i class="d p"></i></div><div><i class="d p"></i></div><div></div><div></div>
+        <div class="rl">一般感覺</div>
+        <div></div><div></div><div></div><div></div><div><i class="d s"></i></div><div></div><div><i class="d s h"></i></div><div></div><div><i class="d s"></i></div><div><i class="d s"></i></div><div></div><div></div>
+        <div class="rl">特殊感覺</div>
+        <div><i class="d t"></i></div><div><i class="d t"></i></div><div></div><div></div><div></div><div></div><div><i class="d t"></i></div><div><i class="d t"></i></div><div><i class="d t"></i></div><div><i class="d t h"></i></div><div></div><div></div>
+      </div>
+    </div>
+    <div class="key"><span><i class="d"></i>運動</span><span><i class="d p"></i>副交感</span><span><i class="d s"></i>一般感覺</span><span><i class="d t"></i>特殊感覺（嗅、視、聽平衡、味覺）</span><span><i class="d h"></i>淡色＝量少（VII 只管外耳一小塊、X 只管會厭谷附近味覺）</span></div>
+    <div class="sum">
+      <p><b>眼外肌</b>：LR6 SO4，其餘 3。</p>
+      <p><b>出顱</b>：眼上裂、上頷圓、下頷卵（V1／V2／V3）。</p>
+      <p><b>鰓弓</b>：一弓 V3、二弓 VII、三弓 IX、四六弓 X。</p>
+      <p><b>副交感</b>：III、VII、IX、X；頭部節後纖維都借 V 的分支走。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto}
+.nav a{flex:none;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--nvs);outline:none}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="章節">
+  <div class="wrap">
+    <a href="#overview">一覽</a><a href="#table">總覽表</a><a href="#n12">I・II</a><a href="#n346">III・IV・VI</a><a href="#n5">V</a><a href="#n7">VII</a><a href="#n8">VIII</a><a href="#n9">IX</a><a href="#n10">X</a><a href="#n1112">XI・XII</a><a href="#ps">副交感</a><a href="#rev">反查</a><a href="#cli">損傷</a>
+  </div>
+</nav>
+
+<style>
+main .wrap{max-width:1100px}
+main section{padding-block:28px;border-bottom:1px solid var(--rule)}
+main section:last-child{border-bottom:none}
+main h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+main h2 small{font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:400;color:var(--mut);margin-left:10px;letter-spacing:0}
+main h3{font-size:20px;margin:22px 0 8px}
+main p{margin:0 0 12px;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px 6px}
+td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
+td:first-child{font-weight:600}
+tr.hit td{background:var(--nvs)}
+tr.off{display:none}
+.trap{color:var(--cm);font-weight:600}
+.note{font-size:14px;color:var(--mut)}
+.box{background:var(--pan);border-left:4px solid var(--nv);padding:12px 16px;border-radius:0 8px 8px 0;margin:8px 0 14px;max-width:none}
+ul{margin:0 0 12px;padding-left:1.3em}li{margin:4px 0}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400;font-size:13px}.stack td:empty{display:none}}
+</style>
+<main class="band">
+<div class="wrap">
+
+<section id="table">
+<h2>總覽表</h2>
+<table class="stack">
+<thead><tr><th>CN</th><th>名稱</th><th>出腦處</th><th>出顱處</th><th>支配摘要</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>嗅神經 Olfactory</td><td>嗅球</td><td>篩板篩孔</td><td>鼻腔上 1/3 嗅區：嗅覺</td></tr>
+<tr><td>II</td><td>視神經 Optic</td><td>視交叉</td><td>視神經管</td><td>視網膜：視覺</td></tr>
+<tr><td>III</td><td>動眼 Oculomotor</td><td>腳間窩</td><td>眶上裂（環內）</td><td>SR、IR、MR、IO、提上瞼肌；瞳孔括約肌、睫狀肌</td></tr>
+<tr><td>IV</td><td>滑車 Trochlear</td><td>中腦背側（唯一）</td><td>眶上裂（環外）</td><td>上斜肌 SO</td></tr>
+<tr><td>V</td><td>三叉 Trigeminal</td><td>橋腦外側</td><td>V1 眶上裂／V2 圓孔／V3 卵圓孔</td><td>臉部感覺；咀嚼肌等第一鰓弓肌</td></tr>
+<tr><td>VI</td><td>外展 Abducens</td><td>橋延髓交界</td><td>眶上裂（環內）</td><td>外直肌 LR</td></tr>
+<tr><td>VII</td><td>顏面 Facial</td><td>小腦橋腦角</td><td>內耳道 → 莖乳孔</td><td>表情肌等第二鰓弓肌；淚腺、頷下腺、舌下腺；舌前 2/3 味覺</td></tr>
+<tr><td>VIII</td><td>前庭耳蝸 Vestibulocochlear</td><td>小腦橋腦角</td><td>內耳道（不出顱）</td><td>聽覺、平衡</td></tr>
+<tr><td>IX</td><td>舌咽 Glossopharyngeal</td><td>橄欖後溝</td><td>頸靜脈孔（神經部）</td><td>莖突咽肌；腮腺；舌後 1/3、咽、中耳、頸動脈竇</td></tr>
+<tr><td>X</td><td>迷走 Vagus</td><td>橄欖後溝</td><td>頸靜脈孔（血管部）</td><td>咽、軟腭、喉肌；胸腹臟器（至結腸左曲）</td></tr>
+<tr><td>XI</td><td>副 Accessory</td><td>C1–C5 頸髓</td><td>枕骨大孔入 → 頸靜脈孔出</td><td>胸鎖乳突肌、斜方肌</td></tr>
+<tr><td>XII</td><td>舌下 Hypoglossal</td><td>橄欖前溝</td><td>舌下神經管</td><td>舌內在肌與外在肌（腭舌肌除外）</td></tr>
+</tbody></table>
+</section>
+
+<section id="n12">
+<h2>I 嗅神經・II 視神經 <small>純特殊感覺，沒有分支</small></h2>
+<table class="stack">
+<thead><tr><th>神經</th><th>路徑</th><th>分布／重點</th></tr></thead>
+<tbody>
+<tr><td>I 嗅神經</td><td>嗅上皮 → 嗅絲（約 20 束）→ 篩板篩孔 → 嗅球 → 嗅徑（嗅溝）→ 內側／外側嗅紋 → 梨狀皮質、鉤、杏仁體</td><td>上鼻甲、鼻中隔上部；顱前窩骨折 → 嗅覺喪失、腦脊髓液鼻漏</td></tr>
+<tr><td>II 視神經</td><td>節細胞 → 視神經盤 → 眼內段 → 眶內段 → 管內段（視神經管）→ 顱內段 → 視交叉 → 視徑 → 外側膝狀體 → 視放射（Meyer 環經顳葉）→ 距狀溝（Brodmann 17）</td><td>視網膜中央動脈在眼球後約 1 cm 進入；垂體腺瘤壓視交叉 → 雙顳側偏盲</td></tr>
+</tbody></table>
+</section>
+
+<section id="n346">
+<h2>III 動眼・IV 滑車・VI 外展</h2>
+<p>六條眼外肌裡，IV 只管上斜肌、VI 只管外直肌，其餘全是 III。</p>
+<table class="stack">
+<thead><tr><th>神經</th><th>分支</th><th>支配</th><th>備註</th></tr></thead>
+<tbody>
+<tr><td>III</td><td>上支</td><td>上直肌 SR、提上瞼肌</td><td>眶上裂、總腱環內</td></tr>
+<tr><td>III</td><td>下支</td><td>內直肌 MR、下直肌 IR、下斜肌 IO</td><td>眶上裂、總腱環內</td></tr>
+<tr><td>III</td><td>副交感根（下支發出）</td><td>睫狀神經節 → 睫短神經 → 瞳孔括約肌、睫狀肌</td><td>核：Edinger–Westphal</td></tr>
+<tr><td>IV</td><td>（無分支）</td><td>上斜肌 SO</td><td>唯一背側出腦、完全交叉；眶上裂環外</td></tr>
+<tr><td>VI</td><td>（無分支）</td><td>外直肌 LR</td><td>Dorello 管；海綿竇「竇內」、ICA 外側；眶上裂環內</td></tr>
+</tbody></table>
+<p class="box">眼周其他肌肉：上瞼板肌由交感支配（Horner 輕度下垂）；瞳孔開大肌由交感經睫長神經（V1）；眼輪匝肌由 VII。</p>
+<h3>眼外肌作用與測試位置</h3>
+<table>
+<thead><tr><th>肌肉</th><th>神經</th><th>主要作用</th><th>測試位置</th></tr></thead>
+<tbody>
+<tr><td>MR</td><td>III</td><td>內收</td><td>往內看</td></tr>
+<tr><td>LR</td><td>VI</td><td>外展</td><td>往外看</td></tr>
+<tr><td>SR</td><td>III</td><td>上提（＋內收、內旋）</td><td>外展位往上</td></tr>
+<tr><td>IR</td><td>III</td><td>下壓（＋內收、外旋）</td><td>外展位往下</td></tr>
+<tr><td>SO</td><td>IV</td><td>內旋（＋下壓、外展）</td><td>內收位往下</td></tr>
+<tr><td>IO</td><td>III</td><td>外旋（＋上提、外展）</td><td>內收位往上</td></tr>
+</tbody></table>
+<p class="note">眶上裂排列（Lazy French Tarts Sit Naked In Anticipation）：環外 淚腺・額・滑車；環內 III 上支・鼻睫・III 下支・外展。</p>
+</section>
+
+<section id="n5">
+<h2>V 三叉神經 <small>神經節在三叉神經壓跡（Meckel 腔）</small></h2>
+<p>V1、V2 純感覺；V3 混合，運動根在卵圓孔處加入，支配第一鰓弓的 8 條肌肉。</p>
+<h3>V1 眼神經（眶上裂）</h3>
+<table class="stack">
+<thead><tr><th>分支</th><th>下一層</th><th>出口／路徑</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>額神經（最粗，環外）</td><td>眶上神經</td><td>眶上切跡／孔</td><td>額部、頭皮前部、上眼瞼</td></tr>
+<tr><td>額神經</td><td>滑車上神經</td><td>滑車上方出眶</td><td>內側額部</td></tr>
+<tr><td>淚腺神經（最細，環外）</td><td>—</td><td>外直肌上緣</td><td>淚腺、結膜、上眼瞼外側的感覺（分泌纖維由 V2 顴神經交通支送來）</td></tr>
+<tr><td>鼻睫神經（環內）</td><td>睫狀神經節感覺根</td><td>穿過不換元</td><td>眼球感覺</td></tr>
+<tr><td>鼻睫神經</td><td>睫長神經</td><td>—</td><td>角膜感覺（角膜反射傳入）；帶交感 → 瞳孔開大肌</td></tr>
+<tr><td>鼻睫神經</td><td>篩後神經</td><td>篩後孔</td><td>蝶竇、後篩竇</td></tr>
+<tr><td>鼻睫神經</td><td>篩前神經 → 鼻外神經</td><td>篩前孔 → 顱前窩 → 鼻腔</td><td>鼻腔前上部、鼻背到鼻尖</td></tr>
+<tr><td>鼻睫神經</td><td>滑車下神經</td><td>滑車下方</td><td>內眥、淚囊、鼻根</td></tr>
+<tr><td>腦膜支</td><td>小腦幕神經</td><td>—</td><td>小腦幕、大腦鐮後部</td></tr>
+</tbody></table>
+<h3>V2 上頷神經（圓孔 → 翼腭窩）</h3>
+<table class="stack">
+<thead><tr><th>分支</th><th>出口／路徑</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>腦膜支</td><td>—</td><td>顱中窩前部硬腦膜</td></tr>
+<tr><td>顴神經 → 顴顳／顴面神經</td><td>眶下裂 → 顴顳孔、顴面孔</td><td>太陽穴前部、顴部皮膚；交通支把 VII 副交感帶到淚腺神經</td></tr>
+<tr><td>上齒槽後神經</td><td>翼上頷裂 → 上頷結節齒槽孔</td><td>上頷臼齒、上頷竇、頰側牙齦</td></tr>
+<tr><td>眶下神經（主幹續行）</td><td>眶下裂 → 眶下溝 → 眶下管 → 眶下孔</td><td>下眼瞼、臉頰、鼻翼、上唇、上頷前牙唇側牙齦</td></tr>
+<tr><td>├ 上齒槽中神經（不一定有）</td><td>眶下管內</td><td>上頷前臼齒</td></tr>
+<tr><td>└ 上齒槽前神經</td><td>眶下管內</td><td>上頷犬齒、門齒</td></tr>
+<tr><td>腭大神經</td><td>腭大管 → 腭大孔</td><td>硬腭後部；下鼻甲（下外側鼻支）</td></tr>
+<tr><td>腭小神經</td><td>腭小孔</td><td>軟腭、腭扁桃體</td></tr>
+<tr><td>鼻腭神經</td><td>蝶腭孔 → 鼻中隔 → 切牙管／切牙孔</td><td>鼻中隔後下部、硬腭前部（門齒後方）</td></tr>
+<tr><td>鼻後上神經</td><td>蝶腭孔</td><td>鼻腔外側壁後部（上、中鼻甲）</td></tr>
+<tr><td>咽神經</td><td>咽管</td><td>鼻咽頂黏膜</td></tr>
+</tbody></table>
+<h3>V3 下頷神經（卵圓孔 → 顳下窩）</h3>
+<table class="stack">
+<thead><tr><th>位置</th><th>分支</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>主幹</td><td>腦膜支（棘孔神經），回經棘孔</td><td>顱中窩大部分、顱頂硬腦膜</td></tr>
+<tr><td>主幹</td><td>翼內肌神經</td><td>翼內肌；並穿耳神經節到鼓膜張肌、腭帆張肌</td></tr>
+<tr><td>前幹</td><td>嚼肌神經（經下頷切跡）</td><td>嚼肌</td></tr>
+<tr><td>前幹</td><td>顳深神經</td><td>顳肌</td></tr>
+<tr><td>前幹</td><td>翼外肌神經</td><td>翼外肌</td></tr>
+<tr><td>前幹</td><td>頰神經（感覺）</td><td>頰部皮膚、黏膜、下頷臼齒頰側牙齦 <span class="trap">（頰肌是 VII）</span></td></tr>
+<tr><td>後幹</td><td>耳顳神經（兩根夾住腦膜中動脈）</td><td>耳屏與耳廓前上部、外耳道、顳部、顳顎關節；帶 IX 節後纖維到腮腺</td></tr>
+<tr><td>後幹</td><td>舌神經（接收鼓索）</td><td>舌前 2/3 一般感覺、口底、下頷舌側牙齦；帶鼓索味覺與副交感</td></tr>
+<tr><td>後幹</td><td>下齒槽神經 → 下頷孔 → 下頷管</td><td>下排牙齒（前牙為切牙支）</td></tr>
+<tr><td>後幹</td><td>└ 頦神經（頦孔，第二前臼齒下方）</td><td>下唇、頦、下頷前牙唇側牙齦</td></tr>
+<tr><td>後幹</td><td>└ 下頷舌骨肌神經（下頷舌骨肌溝）</td><td>下頷舌骨肌、二腹肌前腹</td></tr>
+</tbody></table>
+<p class="box">V3 運動 8 條：咀嚼肌 4（嚼肌、顳肌、翼內肌、翼外肌）＋口底 2（下頷舌骨肌、二腹肌前腹）＋張肌 2（鼓膜張肌、腭帆張肌）。講義寫顳肌由「淺・深顳神經」支配；教科書只有顳深神經。</p>
+</section>
+
+<section id="n7">
+<h2>VII 顏面神經</h2>
+<p>分支依發出順序：顱內骨管裡先出岩大神經，再出鐙骨肌神經、鼓索；出莖乳孔後才是運動分支與五終支。</p>
+<table class="stack">
+<thead><tr><th>順序</th><th>分支</th><th>發出處 → 路徑</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>岩大神經</td><td>膝神經節 → 岩大神經管裂孔 → 岩大神經溝 → ＋岩深神經 = 翼管神經 → 翼腭神經節換元</td><td>淚腺、鼻腺、腭腺分泌；軟腭味覺</td></tr>
+<tr><td>2</td><td>鐙骨肌神經</td><td>乳突段</td><td>鐙骨肌（麻痺 → 聽覺過敏）</td></tr>
+<tr><td>3</td><td>鼓索</td><td>莖乳孔上約 5 mm → 鼓室（錘骨柄內側）→ 岩鼓裂 → 併入舌神經</td><td>舌前 2/3 味覺；頷下神經節 → 頷下腺、舌下腺</td></tr>
+<tr><td>4</td><td>耳後神經</td><td>出莖乳孔後</td><td>枕額肌枕腹、耳後肌</td></tr>
+<tr><td>5</td><td>二腹肌後腹支</td><td>出莖乳孔後</td><td>二腹肌後腹</td></tr>
+<tr><td>6</td><td>莖突舌骨肌支</td><td>出莖乳孔後</td><td>莖突舌骨肌</td></tr>
+<tr><td>7</td><td>顳支</td><td>腮腺內</td><td>額肌、耳前／上肌、皺眉肌、眼輪匝肌上部</td></tr>
+<tr><td>8</td><td>顴支</td><td>腮腺內</td><td>眼輪匝肌（閉眼）、部分顴肌</td></tr>
+<tr><td>9</td><td>頰支</td><td>腮腺內</td><td>頰肌、口輪匝肌、提上唇肌、顴大／小肌、笑肌、鼻周肌</td></tr>
+<tr><td>10</td><td>下頷緣支</td><td>腮腺內</td><td>降口角肌、降下唇肌、頦肌</td></tr>
+<tr><td>11</td><td>頸支</td><td>腮腺內</td><td>頸闊肌</td></tr>
+</tbody></table>
+<ul>
+<li>五終支口訣：To Zanzibar By Motor Car。</li>
+<li>一般感覺：耳甲、外耳道一小塊皮膚（胞體在膝神經節）。</li>
+<li class="trap">陷阱：VII 穿過腮腺分五支，但不支配腮腺分泌（腮腺分泌是 IX）。</li>
+<li>講義寫法：下頷緣支支配笑肌、腭扁桃體由 VII 支配；教科書：笑肌多歸頰支，腭扁桃體為 IX＋腭小神經。</li>
+</ul>
+</section>
+
+<section id="n8">
+<h2>VIII 前庭耳蝸神經 <small>止於內耳，不出顱</small></h2>
+<p>內耳道底口訣 Seven-Up, Coke Down：VII 前上、耳蝸神經前下。</p>
+<table class="stack">
+<thead><tr><th>分支</th><th>神經節</th><th>內耳道底</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>耳蝸神經</td><td>螺旋神經節（蝸軸內）</td><td>前下</td><td>螺旋器（Corti）：聽覺</td></tr>
+<tr><td>前庭上神經</td><td>前庭神經節（Scarpa）</td><td>後上</td><td>橢圓囊斑、前與外側半規管壺腹嵴</td></tr>
+<tr><td>前庭下神經</td><td>前庭神經節</td><td>後下</td><td>球囊斑；後壺腹神經經單孔 → 後半規管壺腹嵴</td></tr>
+</tbody></table>
+<p class="note">斑感受直線加速與重力，壺腹嵴感受旋轉（角加速）。</p>
+</section>
+
+<section id="n9">
+<h2>IX 舌咽神經 <small>頸靜脈孔神經部</small></h2>
+<table class="stack">
+<thead><tr><th>分支</th><th>路徑</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>鼓室神經（Jacobson）</td><td>鼓室小管 → 岬上鼓室叢</td><td>中耳黏膜、咽鼓管感覺</td></tr>
+<tr><td>└ 岩小神經</td><td>岩小神經溝 → 卵圓孔 → 耳神經節換元 → 耳顳神經（V3）</td><td>腮腺分泌</td></tr>
+<tr><td>莖突咽肌支</td><td>—</td><td>莖突咽肌（IX 唯一的肌肉）</td></tr>
+<tr><td>頸動脈竇支</td><td>—</td><td>頸動脈竇（壓力）、頸動脈體（化學）</td></tr>
+<tr><td>咽支</td><td>加入咽叢</td><td>口咽黏膜感覺（咽反射傳入）</td></tr>
+<tr><td>扁桃體支</td><td>—</td><td>腭扁桃體</td></tr>
+<tr><td>舌支</td><td>—</td><td>舌後 1/3（含輪廓乳頭）一般感覺與味覺</td></tr>
+</tbody></table>
+</section>
+
+<section id="n10">
+<h2>X 迷走神經 <small>頸靜脈孔血管部</small></h2>
+<table class="stack">
+<thead><tr><th>分支</th><th>路徑</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>腦膜支</td><td>—</td><td>顱後窩硬腦膜</td></tr>
+<tr><td>耳支（Arnold）</td><td>乳突小管 → 鼓乳裂</td><td>耳甲、外耳道（刺激 → 咳嗽反射）</td></tr>
+<tr><td>咽支</td><td>加入咽叢</td><td>咽縮肌；軟腭肌（腭帆張肌除外）；腭舌肌</td></tr>
+<tr><td>喉上神經・內支</td><td>穿甲狀舌骨膜</td><td>聲帶以上喉黏膜感覺；會厭谷附近味覺</td></tr>
+<tr><td>喉上神經・外支</td><td>—</td><td>環甲肌</td></tr>
+<tr><td>喉返神經</td><td>右繞鎖骨下動脈、左繞主動脈弓 → 氣管食道溝</td><td>環甲肌以外的喉內肌；聲帶以下喉黏膜感覺</td></tr>
+<tr><td>心支、肺支</td><td>—</td><td>心與肺的副交感</td></tr>
+<tr><td>前／後幹</td><td>食道叢 → 食道裂孔（約 T10）</td><td>腹部臟器，至結腸左曲</td></tr>
+</tbody></table>
+</section>
+
+<section id="n1112">
+<h2>XI 副神經・XII 舌下神經</h2>
+<table class="stack">
+<thead><tr><th>神經</th><th>路徑</th><th>支配</th></tr></thead>
+<tbody>
+<tr><td>XI</td><td>C1–C5 → 枕骨大孔入顱 → 頸靜脈孔 → 胸鎖乳突肌深面 → 斜越頸後三角（表淺）</td><td>胸鎖乳突肌、斜方肌</td></tr>
+<tr><td>XII</td><td>舌下神經管 → ICA 與 IJV 間 → 勾繞枕動脈 → 舌骨舌肌表面</td><td>舌內在肌（上縱、下縱、橫、垂直）；舌外在肌：頦舌肌、舌骨舌肌、莖突舌肌</td></tr>
+<tr><td>隨 XII 走的 C1</td><td>隨 XII 走</td><td>頦舌骨肌、甲狀舌骨肌；其餘成頸袢上根</td></tr>
+</tbody></table>
+<p class="note">頸袢（C1–C3）支配胸骨舌骨肌、肩胛舌骨肌、胸骨甲狀肌；講義把頦舌骨肌、甲狀舌骨肌也歸頸袢。</p>
+</section>
+
+<section id="ps">
+<h2>副交感神經節與借道</h2>
+<p>頭部四個副交感神經節的節後纖維，都借 V 的分支到達目標。</p>
+<table class="stack">
+<thead><tr><th>CN</th><th>核</th><th>節前纖維</th><th>神經節</th><th>借道（節後）</th><th>目標</th></tr></thead>
+<tbody>
+<tr><td>III</td><td>Edinger–Westphal</td><td>III 下支</td><td>睫狀神經節</td><td>睫短神經</td><td>瞳孔括約肌、睫狀肌</td></tr>
+<tr><td>VII</td><td>上唾液核</td><td>岩大神經 → 翼管神經</td><td>翼腭神經節</td><td>顴神經（V2）→ 交通支 → 淚腺神經（V1）；V2 鼻、腭支</td><td>淚腺、鼻腺、腭腺</td></tr>
+<tr><td>VII</td><td>上唾液核</td><td>鼓索（岩鼓裂）</td><td>頷下神經節</td><td>舌神經（V3）</td><td>頷下腺、舌下腺</td></tr>
+<tr><td>IX</td><td>下唾液核</td><td>鼓室神經 → 岩小神經（卵圓孔）</td><td>耳神經節</td><td>耳顳神經（V3）</td><td>腮腺</td></tr>
+<tr><td>X</td><td>迷走神經背核</td><td>X 本身</td><td>壁內神經節</td><td>—</td><td>胸腹臟器（至結腸左曲）</td></tr>
+</tbody></table>
+<p class="box">交感：頸上神經節 → 內頸動脈叢 → 岩深神經（穿翼腭神經節不換元）；到瞳孔開大肌走鼻睫神經 → 睫長神經。這條路受損 → Horner 症候群（縮瞳、輕度下垂、無汗）。</p>
+</section>
+
+<section id="rev">
+<h2>反查：結構 → 支配神經</h2>
+<p>考題最常考「例外」：同一群肌肉裡有一條不同神經。</p>
+<table class="stack">
+<thead><tr><th>結構</th><th>支配神經</th><th>例外／陷阱</th></tr></thead>
+<tbody>
+<tr><td>咀嚼肌</td><td>V3</td><td class="trap">頰肌是 VII（頰神經只管感覺）</td></tr>
+<tr><td>表情肌</td><td>VII</td><td class="trap">提上瞼肌是 III</td></tr>
+<tr><td>二腹肌</td><td>前腹 V3、後腹 VII</td><td></td></tr>
+<tr><td>舌骨上肌群</td><td>下頷舌骨肌 V3、莖突舌骨肌 VII、頦舌骨肌 C1（隨 XII）</td><td></td></tr>
+<tr><td>舌肌</td><td>XII</td><td class="trap">腭舌肌是 X</td></tr>
+<tr><td>軟腭肌</td><td>X 咽支</td><td class="trap">腭帆張肌是 V3</td></tr>
+<tr><td>莖突三肌</td><td>莖突舌肌 XII、莖突咽肌 IX、莖突舌骨肌 VII</td><td></td></tr>
+<tr><td>聽小骨肌</td><td>鼓膜張肌 V3、鐙骨肌 VII</td><td></td></tr>
+<tr><td>喉內肌</td><td>喉返神經（X）</td><td class="trap">環甲肌是喉上神經外支</td></tr>
+<tr><td>舌前 2/3</td><td>一般感覺 V3（舌神經）；味覺 VII（鼓索）</td><td></td></tr>
+<tr><td>舌後 1/3</td><td>IX（感覺＋味覺）</td><td>會厭谷附近 X</td></tr>
+<tr><td>腮腺</td><td>分泌 IX；感覺耳大神經（C2–C3）＋耳顳神經</td><td class="trap">VII 穿過但不支配</td></tr>
+<tr><td>硬腭</td><td>前部鼻腭神經、後部腭大神經（V2）</td><td>軟腭感覺是腭小神經</td></tr>
+<tr><td>耳廓與外耳道</td><td>耳大神經（後下、耳垂）、耳顳神經（耳屏、前上）、X＋IX（耳甲、外耳道）</td><td>教科書另有枕小神經、VII 少量</td></tr>
+<tr><td>鼻腔</td><td>嗅區 I；前上部 V1（篩前）；後下部 V2</td><td></td></tr>
+<tr><td>硬腦膜</td><td>顱前窩 V1、顱中窩 V2＋V3（棘孔神經）、顱後窩 C2–C3＋X</td><td>小腦幕是 V1 小腦幕神經</td></tr>
+</tbody></table>
+</section>
+
+<section id="cli">
+<h2>損傷表現速查</h2>
+<table class="stack">
+<thead><tr><th>神經</th><th>損傷表現</th></tr></thead>
+<tbody>
+<tr><td>III</td><td>眼球向下向外、完全下垂、瞳孔放大；PComm 動脈瘤壓迫時瞳孔先受累</td></tr>
+<tr><td>IV</td><td>患眼偏高外旋，往下往內看複視最明顯，頭歪向健側</td></tr>
+<tr><td>VI</td><td>患眼內斜，往患側看加重；顱內壓升高最易受影響</td></tr>
+<tr><td>V</td><td>對應區域麻木；角膜反射傳入消失（V1）；張口時下頷偏向患側（V3）</td></tr>
+<tr><td>VII 周邊性</td><td>同側整個半臉麻痺（含額肌）；依病灶位置另有淚液↓、聽覺過敏、舌前 2/3 味覺↓</td></tr>
+<tr><td>VII 中樞性</td><td>對側下半臉麻痺，額肌大致保留</td></tr>
+<tr><td>VIII</td><td>聽力下降、耳鳴、眩暈（如聽神經瘤）</td></tr>
+<tr><td>IX</td><td>咽反射傳入消失、舌後 1/3 感覺與味覺↓</td></tr>
+<tr><td>X</td><td>患側軟腭下垂，說「啊」時懸雍垂偏向健側；沙啞、吞嚥困難、鼻逆流</td></tr>
+<tr><td>喉返神經</td><td>同側聲帶麻痺、沙啞；雙側可致呼吸道阻塞（甲狀腺手術）</td></tr>
+<tr><td>XI</td><td>聳肩無力、肩下垂、手臂外展困難（頸後三角手術）</td></tr>
+<tr><td>XII</td><td>伸舌偏向患側、舌肌萎縮</td></tr>
+</tbody></table>
+<p class="box">組合症候群：海綿竇（III、IV、V1、V2、VI，VI 常最先）、眶上裂（III、IV、V1、VI）、眶尖（＋II）、頸靜脈孔 Vernet（IX、X、XI）。</p>
+</section>
+
+</div>
+</main>
+
+<script>
+{
+  const q = document.getElementById('q');
+  const hits = document.getElementById('hits');
+  const rows = [...document.querySelectorAll('main tbody tr')];
+  const secs = [...document.querySelectorAll('main section')];
+  const run = () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const r of rows) {
+      const m = !v || r.textContent.toLowerCase().includes(v);
+      r.classList.toggle('off', !m);
+      r.classList.toggle('hit', !!v && m);
+      if (v && m) n++;
+    }
+    for (const s of secs) {
+      const any = !v || s.querySelector('tbody tr:not(.off)') || s.textContent.toLowerCase().includes(v);
+      s.style.display = any ? '' : 'none';
+    }
+    hits.textContent = v ? (n ? '找到 ' + n + ' 列' : '沒有符合的列') : '';
+  };
+  q.addEventListener('input', run);
+  addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; run(); }
+  });
+  new MutationObserver(() => {
+    for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+      let i = 0, p = c;
+      while ((p = p.previousElementSibling)) i += p.colSpan;
+      c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+    }
+  }).observe(document, { childList: true, subtree: true });
+  for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+    let i = 0, p = c;
+    while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+}
+</script>
+</body>
+</html>
